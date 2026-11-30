@@ -1,0 +1,25 @@
+# Tema Dusk terang (siang) — pasangan dari `dusk`
+background = #eff1f5
+foreground = #16233a
+cursor-color = #1e66f5
+cursor-text = #eff1f5
+selection-background = #c7d8ec
+selection-foreground = #16233a
+
+palette = 0=#16233a
+palette = 1=#c43e24
+palette = 2=#3f7d4a
+palette = 3=#a06a12
+palette = 4=#1e66f5
+palette = 5=#7c5cbf
+palette = 6=#1f7f86
+palette = 7=#5c7089
+
+palette = 8=#4a6280
+palette = 9=#e4572e
+palette = 10=#4e9460
+palette = 11=#bd8520
+palette = 12=#3f7fe8
+palette = 13=#9878d0
+palette = 14=#2b949b
+palette = 15=#16233a

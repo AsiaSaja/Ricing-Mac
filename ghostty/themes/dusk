@@ -1,0 +1,29 @@
+# Tema Dusk untuk Ghostty
+# Simpan sebagai ~/.config/ghostty/themes/dusk
+
+background = #16233a
+foreground = #e6edf7
+cursor-color = #7fb2f0
+cursor-text = #16233a
+selection-background = #2b4262
+selection-foreground = #e6edf7
+
+# ANSI normal
+palette = 0=#1b2a41
+palette = 1=#e4572e
+palette = 2=#86b98a
+palette = 3=#e0b359
+palette = 4=#7fb2f0
+palette = 5=#b79be0
+palette = 6=#6fc7c7
+palette = 7=#c7d3e3
+
+# ANSI bright
+palette = 8=#4a6280
+palette = 9=#f2705a
+palette = 10=#9fd3a0
+palette = 11=#f2cb7a
+palette = 12=#a3c8ff
+palette = 13=#cba6f7
+palette = 14=#8fe0e0
+palette = 15=#f2f6fc

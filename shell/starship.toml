@@ -1,0 +1,63 @@
+# ~/.config/starship.toml — prompt Dusk
+# Dipakai starship (pengganti prompt zsh). Palet sama dengan bar & Ghostty.
+
+palette = "dusk"
+
+[palettes.dusk]
+sky    = "#7fb2f0"
+cloud  = "#e6edf7"
+warm   = "#e4572e"
+muted  = "#9fb3cc"
+navy   = "#16233a"
+green  = "#86b98a"
+
+add_newline = false
+
+format = """
+[$directory]($style)$git_branch$git_status$cmd_duration$character"""
+
+[directory]
+style = "bold sky"
+format = "[$path]($style)"
+truncation_length = 3
+truncate_to_repo = true
+
+[git_branch]
+style = "bold cloud"
+format = " [ $branch ]($style)"
+symbol = ""
+
+[git_status]
+style = "warm"
+format = " [$all_status$ahead_behind]($style)"
+conflicted = "!"
+
+[cmd_duration]
+min_time = 2000
+style = "muted"
+format = " [ $duration ]($style)"
+
+[character]
+success_symbol = "[❯](bold sky)"
+error_symbol = "[❯](bold warm)"
+vicmd_symbol = "[❮](bold green)"
+
+# modul bahasa: hanya muncul kalau memang ada file proyeknya
+[nodejs]
+style = "green"
+format = "[ $version ]($style)"
+
+[python]
+style = "green"
+format = "[ $version ]($style)"
+
+[rust]
+style = "warm"
+format = "[ $version ]($style)"
+
+[golang]
+style = "sky"
+format = "[ $version ]($style)"
+
+[time]
+disabled = true

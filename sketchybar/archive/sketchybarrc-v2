@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# ~/.config/sketchybar/sketchybarrc  — versi 2 "poster strip"
+# Perubahan dari v1: lebih tipis, tinta lebih pekat, ada pemisah grup,
+# dan satu chip merah sebagai satu-satunya aksen Bauhaus.
+
+export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
+
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+
+INK=0xff303445
+MUTED=0xff9ca0b0
+BLUE=0xff1e66f5
+RED=0xffd20f39
+PAPER=0xffeff1f5
+
+# ------------------------------------------------ bar
+sketchybar --bar \
+  height=28 \
+  position=top \
+  sticky=on \
+  color=$PAPER \
+  border_color=$INK \
+  border_width=2 \
+  padding_left=10 \
+  padding_right=10 \
+  font="JetBrainsMono Nerd Font:Bold:12.0"
+
+# ------------------------------------------------ default item
+sketchybar --default \
+  icon.font="JetBrainsMono Nerd Font:Bold:11.0" \
+  icon.color=$INK \
+  icon.padding_left=4 \
+  icon.padding_right=4 \
+  label.font="JetBrainsMono Nerd Font:Bold:11.0" \
+  label.color=$INK \
+  label.padding_left=4 \
+  label.padding_right=8 \
+  background.drawing=off \
+  background.corner_radius=0 \
+  background.height=20 \
+  padding_left=1 \
+  padding_right=1
+
+# ------------------------------------------------ workspace 1..9 (kiri)
+for sid in 1 2 3 4 5 6 7 8 9; do
+  sketchybar --add item "space.$sid" left \
+             --set "space.$sid" \
+                   label="$sid" \
+                   label.align=center \
+                   width=22 \
+                   background.corner_radius=0
+done
+
+sketchybar --add item space.driver left \
+           --set space.driver \
+                 drawing=off \
+                 width=0 \
+                 update_freq=2 \
+                 script="$PLUGIN_DIR/space.sh"
+
+# ------------------------------------------------ kanan (urut kiri → kanan)
+sketchybar --add item cpu     right --set cpu     update_freq=5  script="$PLUGIN_DIR/cpu_mem.sh"
+sketchybar --add item sep1    right --set sep1    label="|" label.color=$MUTED label.padding_left=2 label.padding_right=2
+sketchybar --add item volume  right --set volume  update_freq=10 script="$PLUGIN_DIR/volume.sh"
+sketchybar --add item sep2    right --set sep2    label="|" label.color=$MUTED label.padding_left=2 label.padding_right=2
+sketchybar --add item wifi    right --set wifi    update_freq=15 script="$PLUGIN_DIR/wifi.sh"
+sketchybar --add item sep3    right --set sep3    label="|" label.color=$MUTED label.padding_left=2 label.padding_right=2
+sketchybar --add item battery right --set battery update_freq=30 script="$PLUGIN_DIR/battery.sh"
+sketchybar --add item sep4    right --set sep4    label="|" label.color=$MUTED label.padding_left=2 label.padding_right=2
+
+# satu-satunya aksen Bauhaus di bar
+sketchybar --add item chip    right --set chip \
+                 width=8 \
+                 label.drawing=off \
+                 background.drawing=on \
+                 background.color=$RED \
+                 background.height=8 \
+                 background.corner_radius=0 \
+                 padding_left=6
+
+sketchybar --add item clock   right --set clock update_freq=10 script="$PLUGIN_DIR/clock.sh"
+
+# ------------------------------------------------ isi awal
+"$PLUGIN_DIR/space.sh"
+"$PLUGIN_DIR/cpu_mem.sh"
+"$PLUGIN_DIR/volume.sh"
+"$PLUGIN_DIR/wifi.sh"
+"$PLUGIN_DIR/battery.sh"
+"$PLUGIN_DIR/clock.sh"

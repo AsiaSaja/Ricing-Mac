@@ -1,0 +1,106 @@
+# ~/.config/aerospace/aerospace.toml
+# Keybind ala i3/sway. Simpan file ini, lalu: aerospace reload-config
+# Docs: https://nikitabobko.github.io/AeroSpace/guide
+
+# Border jendela (JankyBorders) dijalankan otomatis saat AeroSpace start.
+# Kalau `borders` belum terpasang, baris ini gagal diam-diam — tidak berbahaya.
+after-startup-command = [
+  'exec-and-forget borders active_color=0xff1e66f5 inactive_color=0xff9ca0b0 width=5.0',
+]
+
+# Perbarui indikator workspace seketika saat pindah workspace
+exec-on-workspace-change = [
+  '/bin/bash', '-c', '$HOME/.config/sketchybar/plugins/space.sh',
+]
+
+# versi skema config (2 = terbaru saat kit ini dibuat)
+config-version = 2
+
+# workspace tetap hidup walau kosong, biar alt+1..9 konsisten
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+# ------------------------------------------------------------ behavior
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# padding accordion (tabbed/stacked ala i3)
+accordion-padding = 30
+
+# ---------------------------------------------------------------- gaps
+# "Rapat & padat" — revisi 29 Nov: awalnya 15, diturunkan supaya muat 3 jendela.
+# outer.top = 44 karena SketchyBar tingginya 34 px + gap 10 px. AeroSpace tidak
+# tahu ada bar di atas, jadi ruang itu harus disisihkan manual.
+[gaps]
+inner.horizontal = 6
+inner.vertical   = 6
+outer.top        = 44
+outer.bottom     = 10
+outer.left       = 10
+outer.right      = 10
+
+# ------------------------------------------------------------- binding
+# alt = Option. Kalau Caps Lock sudah jadi Ctrl via Karabiner,
+# ganti "alt-" jadi "ctrl-" di seluruh blok ini.
+[mode.main.binding]
+    # fokus
+    alt-h = 'focus left'
+    alt-j = 'focus down'
+    alt-k = 'focus up'
+    alt-l = 'focus right'
+
+    # pindah jendela
+    alt-shift-h = 'move left'
+    alt-shift-j = 'move down'
+    alt-shift-k = 'move up'
+    alt-shift-l = 'move right'
+
+    # workspace 1..9 (ala i3)
+    alt-1 = 'workspace 1'
+    alt-2 = 'workspace 2'
+    alt-3 = 'workspace 3'
+    alt-4 = 'workspace 4'
+    alt-5 = 'workspace 5'
+    alt-6 = 'workspace 6'
+    alt-7 = 'workspace 7'
+    alt-8 = 'workspace 8'
+    alt-9 = 'workspace 9'
+
+    # pindahkan jendela ke workspace lain
+    alt-shift-1 = 'move-node-to-workspace 1'
+    alt-shift-2 = 'move-node-to-workspace 2'
+    alt-shift-3 = 'move-node-to-workspace 3'
+
+    # layout
+    alt-slash       = 'layout tiles horizontal vertical'
+    alt-comma       = 'layout accordion horizontal vertical'
+    alt-t           = 'layout h_tiles'     # paksa berdampingan (horizontal)
+    alt-y           = 'join-with left'     # gabung dengan jendela di kiri
+    alt-u           = 'join-with right'    # gabung dengan jendela di kanan
+    alt-shift-t     = 'layout v_tiles'     # paksa bertumpuk (vertikal)
+    alt-b           = 'balance-sizes'
+    alt-shift-b     = 'flatten-workspace-tree'   # reset susunan ke satu baris
+    alt-g           = 'exec-and-forget $HOME/.config/aerospace/layout.sh'  # susun otomatis
+
+    # fullscreen & float
+    alt-f           = 'fullscreen'
+    alt-shift-f     = 'layout floating tiling'
+    alt-tab         = 'workspace-back-and-forth'
+
+    # resize (pakai mode terpisah, aktif dengan alt-r)
+    alt-r           = 'mode resize'
+
+    # reload & restart
+    alt-shift-r     = 'reload-config'
+
+[mode.resize.binding]
+    h = 'resize width -50'
+    l = 'resize width +50'
+    k = 'resize height -50'
+    j = 'resize height +50'
+    enter = 'mode main'
+    esc = 'mode main'
+
+# ------------------------------------------------------------ workspace
+[workspace-to-monitor-force-assignment]
+# 1 = 'main'
