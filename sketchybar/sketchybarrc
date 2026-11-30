@@ -110,7 +110,14 @@ sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
 # PENTING: item `right` pertama jadi paling KANAN. Karena itu kita tambahkan
 # dari kanan ke kiri: clock dulu, volume terakhir.
 # Visual (kiri->kanan): VOL | MEDIA | SPEED | IP | BT | BATT | CLOCK
-sketchybar --add item clock right --set clock update_freq=10 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/clock.sh"
+sketchybar --add item clock right --set clock update_freq=10 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/clock.sh"
+"$PLUGIN_DIR/weather.sh"
+"$PLUGIN_DIR/display.sh"
+"$PLUGIN_DIR/usb.sh"
+sketchybar --add item weather right --set weather update_freq=900 icon.drawing=off icon.color=$FG2 script="$PLUGIN_DIR/weather.sh"
+sketchybar --add item search right --set search update_freq=0 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" icon.color=$FG2 label.drawing=off click_script="osascript -e 'tell application \"System Events\" to keystroke space using command down'"
+sketchybar --add item display right --set display update_freq=60 width=38 icon="" icon.font="JetBrainsMono Nerd Font:Bold:10.0" icon.color=$DIM label.font="JetBrainsMono Nerd Font:Medium:10.0" script="$PLUGIN_DIR/display.sh" click_script="open x-apple.systempreferences:com.apple.Displays-Settings.extension"
+sketchybar --add item usb right --set usb update_freq=60 width=38 icon="" icon.font="JetBrainsMono Nerd Font:Bold:10.0" icon.color=$DIM label.font="JetBrainsMono Nerd Font:Medium:10.0" script="$PLUGIN_DIR/usb.sh" click_script="open -a System\ Information"
 sketchybar --add item media right --set media update_freq=2 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" icon.color=$FG2 label.drawing=off script="$PLUGIN_DIR/media.sh" click_script="$PLUGIN_DIR/media_popup.sh" drawing=off --subscribe media music_change spotify_change mouse.clicked
 sketchybar --add item battery right --set battery update_freq=30 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/battery.sh" click_script="open x-apple.systempreferences:com.apple.Battery-Settings.extension"
 sketchybar --add item bt right --set bt update_freq=30 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/bluetooth.sh" click_script="open x-apple.systempreferences:com.apple.Bluetooth"
@@ -130,7 +137,7 @@ sketchybar --set media popup.drawing=off \
 
 sketchybar --add item media.title popup.media --set media.title \
   label="—" label.color=$FG label.font="JetBrainsMono Nerd Font:Medium:12.0" \
-  label.padding_left=14 label.padding_right=14 background.drawing=off
+  label.padding_left=10 label.padding_right=10 background.drawing=off
 
 sketchybar --add item media.prev popup.media --set media.prev \
   icon="" icon.color=$FG2 icon.padding_left=14 icon.padding_right=10 \
@@ -161,7 +168,7 @@ sketchybar --add bracket left_group \
              background.shadow.drawing=off
 
 sketchybar --add bracket right_group \
-             '/clock/' '/battery/' '/bt/' '/wifi/' \
+             '/clock/' '/weather/' '/search/' '/display/' '/usb/' '/battery/' '/bt/' '/wifi/' \
              '/volume/' '/media/' \
            --set right_group \
              background.color=$BG_PILL \

@@ -15,8 +15,8 @@ if [ -z "$TITLE" ] || [ "$TITLE" = "null" ]; then
   sketchybar --set media drawing=off popup.drawing=off; exit 0
 fi
 
-if [ -n "$ARTIST" ] && [ "$ARTIST" != "null" ]; then L="$ARTIST — $TITLE"; else L="$TITLE"; fi
-[ ${#L} -gt 34 ] && L="$(printf '%s' "$L" | cut -c1-14)…"
+L="$TITLE"   # hanya judul; artis tidak ditampilkan
+[ ${#L} -gt 34 ] && L="$(printf '%s' "$L" | cut -c1-24)…"
 
 # ikon play/pause sesuai status
 # bash 3.2 tidak mengenal \u di printf -> pakai byte UTF-8 langsung
