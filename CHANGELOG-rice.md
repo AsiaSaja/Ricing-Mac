@@ -61,3 +61,13 @@ cd ~/Documents/deepseek-harness/default-workspace/rice
 ```
 
 Config dipindah ke `~/.rice-backup-<tanggal>`, tidak dihapus.
+
+## 6. Batas yang sudah ditemukan (jangan diulang)
+
+| Batas | Sebab |
+|---|---|
+| Popup SketchyBar tidak bisa dua baris (judul di atas, tombol berjajar di bawah) | Popup hanya satu sumbu: `horizontal=on` = semua sebaris, `off` = semua menumpuk |
+| SSID Wi-Fi tidak bisa ditampilkan | macOS 26 meredact untuk proses non-GUI; yang ditampilkan IP |
+| Tab native macOS tidak bekerja di Ghostty saat AeroSpace aktif | Window manager memindahkan jendela sebelum tab sempat menempel; pakai split |
+| `printf '\uXXXX'` di skrip | bash bawaan macOS 3.2 tidak mengenal `\u`; pakai byte UTF-8 (`\357\201\213`) |
+| Thumbnail artwork di popup media | MediaRemote tidak membawa `ArtworkData` saat memutar lewat Firefox |

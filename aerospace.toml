@@ -82,6 +82,12 @@ outer.right      = 10
     alt-shift-b     = 'flatten-workspace-tree'   # reset susunan ke satu baris
     alt-g           = 'exec-and-forget $HOME/.config/aerospace/layout.sh'  # susun otomatis
 
+    # proyektor / layar kedua
+    alt-ctrl-h      = 'focus-monitor left'
+    alt-ctrl-l      = 'focus-monitor right'
+    alt-ctrl-shift-h = 'move-node-to-monitor left'
+    alt-ctrl-shift-l = 'move-node-to-monitor right'
+
     # fullscreen & float
     alt-f           = 'fullscreen'
     alt-shift-f     = 'layout floating tiling'

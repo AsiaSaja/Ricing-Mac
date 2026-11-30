@@ -111,16 +111,41 @@ sketchybar --add event spotify_change com.spotify.client.PlaybackStateChanged
 # dari kanan ke kiri: clock dulu, volume terakhir.
 # Visual (kiri->kanan): VOL | MEDIA | SPEED | IP | BT | BATT | CLOCK
 sketchybar --add item clock right --set clock update_freq=10 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/clock.sh"
+sketchybar --add item media right --set media update_freq=2 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" icon.color=$FG2 label.drawing=off script="$PLUGIN_DIR/media.sh" click_script="$PLUGIN_DIR/media_popup.sh" drawing=off --subscribe media music_change spotify_change mouse.clicked
 sketchybar --add item battery right --set battery update_freq=30 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/battery.sh" click_script="open x-apple.systempreferences:com.apple.Battery-Settings.extension"
 sketchybar --add item bt right --set bt update_freq=30 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/bluetooth.sh" click_script="open x-apple.systempreferences:com.apple.Bluetooth"
 sketchybar --add item wifi right --set wifi update_freq=15 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/wifi.sh"
-"$PLUGIN_DIR/net_speed.sh" click_script="open x-apple.systempreferences:com.apple.wifi-settings-extension"
-sketchybar --add item net right --set net update_freq=2 icon.drawing=off label.font="JetBrainsMono Nerd Font:Medium:11.0" script="$PLUGIN_DIR/net_speed.sh"
-sketchybar --add item media right --set media update_freq=15 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/media.sh" drawing=off click_script="$PLUGIN_DIR/media_toggle.sh" --subscribe media music_change spotify_change mouse.clicked
+sketchybar --add item volume right --set volume update_freq=10 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/volume.sh" click_script="open x-apple.systempreferences:com.apple.Sound-Settings.extension"
 
 sketchybar --add item space.driver left \
            --set space.driver drawing=off width=0 \
                  update_freq=2 script="$PLUGIN_DIR/space.sh"
+
+# ===== popup media
+# popup media: judul, artis, dan tiga tombol
+sketchybar --set media popup.drawing=off \
+  popup.background.color=0xf016233a popup.background.corner_radius=10 \
+  popup.background.border_width=1 popup.background.border_color=0x337fb2f0 \
+  popup.background.shadow.drawing=off popup.y_offset=6 popup.horizontal=on popup.align=center popup.x_offset=0
+
+sketchybar --add item media.title popup.media --set media.title \
+  label="—" label.color=$FG label.font="JetBrainsMono Nerd Font:Medium:12.0" \
+  label.padding_left=14 label.padding_right=14 background.drawing=off
+
+sketchybar --add item media.prev popup.media --set media.prev \
+  icon="" icon.color=$FG2 icon.padding_left=14 icon.padding_right=10 \
+  label.drawing=off label="Sebelumnya" label.color=$FG2 label.font="JetBrainsMono Nerd Font:Medium:12.0" \
+  background.drawing=off click_script="$PLUGIN_DIR/media_action.sh prev"
+
+sketchybar --add item media.play popup.media --set media.play \
+  icon="" icon.color=$ACCENT icon.padding_left=14 icon.padding_right=10 \
+  label.drawing=off label="Jeda" label.color=$FG label.font="JetBrainsMono Nerd Font:SemiBold:12.0" \
+  background.drawing=off click_script="$PLUGIN_DIR/media_action.sh play"
+
+sketchybar --add item media.next popup.media --set media.next \
+  icon="" icon.color=$FG2 icon.padding_left=14 icon.padding_right=10 \
+  label.drawing=off label="Berikutnya" label.color=$FG2 label.font="JetBrainsMono Nerd Font:Medium:12.0" \
+  background.drawing=off click_script="$PLUGIN_DIR/media_action.sh next"
 
 ##############################  grup jadi pil
 sketchybar --add bracket left_group \
@@ -136,7 +161,7 @@ sketchybar --add bracket left_group \
              background.shadow.drawing=off
 
 sketchybar --add bracket right_group \
-             '/clock/' '/battery/' '/bt/' '/wifi/' '/net/' \
+             '/clock/' '/battery/' '/bt/' '/wifi/' \
              '/volume/' '/media/' \
            --set right_group \
              background.color=$BG_PILL \
@@ -156,5 +181,3 @@ sketchybar --add bracket right_group \
 "$PLUGIN_DIR/bluetooth.sh"
 
 sketchybar --update
-
-sketchybar --add item volume right --set volume update_freq=10 icon="" icon.font="JetBrainsMono Nerd Font:Bold:12.0" script="$PLUGIN_DIR/volume.sh" click_script="open x-apple.systempreferences:com.apple.Sound-Settings.extension"
