@@ -20,6 +20,12 @@ Setelah selesai, tiga hal manual:
 2. **System Settings → Privacy & Security → Accessibility** → centang AeroSpace
 3. Buka Ghostty, lalu `exec zsh`
 
+`install-all.sh` menjalankan `brew bundle`, memasang konfigurasi, mengubah
+beberapa nilai `defaults`, dan menyalakan layanan. Tinjau skrip sebelum
+menjalankannya. SketchyBar memakai Lua dari Homebrew dan SbarLua yang dibangun
+dari source; build memerlukan Git serta Xcode Command Line Tools. Jika tools
+Apple itu belum ada, pasang terpisah dengan `xcode-select --install`.
+
 ## Kembalikan ke macOS biasa
 
 ```bash
@@ -37,7 +43,10 @@ dipasang lagi kapan saja dengan `install-all.sh`.
 |---|---|
 | `aerospace.toml` | tiling, workspace 1–9, master-stack, gap 6/10/44 |
 | `aerospace/layout.sh` | susun otomatis: 3 jendela → 1+2, 4 jendela → 2+2 |
-| `sketchybar/` | dua pil kaca, ikon app per workspace, media, kecepatan, IP |
+| `sketchybar/sketchybarrc` | entry point Lua yang memuat konfigurasi SbarLua |
+| `sketchybar/items/` | modul item terpisah; event-driven dengan polling fallback rendah |
+| `sketchybar/archive/` | konfigurasi Bash lama untuk rollback |
+| `sketchybar/` | dua pil kaca Dusk, ikon app per workspace, media, cuaca, dan status sistem |
 | `ghostty/` | config + tema `dusk` dan `dusk-light` (auto siang/malam) |
 | `shell/` | tema zsh `dusk`, `zsh-extras`, `measure-browser.sh`, `measure-rice.sh` |
 | `fastfetch/` | config + contoh logo ASCII kustom |
@@ -46,6 +55,16 @@ dipasang lagi kapan saja dengan `install-all.sh`.
 | `CHEATSHEET.md` | semua keybind + rencana pembiasaan |
 | `CHANGELOG-rice.md` | semua yang diubah di sistem + cara mengembalikannya |
 | `wallpaper-*.png` | wallpaper buatan sendiri (Bauhaus & Dusk) |
+
+`sketchybar/install.sh` meng-clone SbarLua resmi ke direktori sementara,
+menjalankan `make install`, lalu menyalin konfigurasi dan item Lua ke
+`~/.config/sketchybar/`. Modul hasil build berada di
+`~/.local/share/sketchybar_lua/`. Untuk kembali ke konfigurasi Bash, salin
+`~/.config/sketchybar/archive/sketchybarrc-bash-before-sbarlua` ke
+`~/.config/sketchybar/sketchybarrc`, lalu muat ulang SketchyBar. Dependensi
+Homebrew tidak dicopot oleh `uninstall-rice.sh`; modul SbarLua dipindahkan ke
+folder backup bersama konfigurasi. Langkah build mengikuti [SbarLua README](https://github.com/FelixKratz/SbarLua#lua-module)
+dan [petunjuk instalasi SketchyBar](https://felixkratz.github.io/SketchyBar/setup).
 
 ## Prinsip yang dipakai
 

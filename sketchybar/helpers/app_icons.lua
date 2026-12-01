@@ -1,0 +1,36 @@
+local icons = {
+  ["Firefox"] = ":firefox:",
+  ["Brave Browser"] = ":brave_browser:",
+  ["Ghostty"] = ":ghostty:",
+  ["Terminal"] = ":terminal:",
+  ["iTerm2"] = ":iterm:",
+  ["iTerm"] = ":iterm:",
+  ["Warp"] = ":warp:",
+  ["Alacritty"] = ":alacritty:",
+  ["Finder"] = ":finder:",
+  ["Safari"] = ":safari:",
+  ["TextEdit"] = ":textedit:",
+  ["Code"] = ":code:",
+  ["Code - Insiders"] = ":code:",
+  ["Cursor"] = ":cursor:",
+  ["Discord"] = ":discord:",
+  ["System Settings"] = ":gear:",
+  ["DeepSeek Harness"] = ":deepseek:",
+  ["Spotify"] = ":spotify:",
+  ["Preview"] = ":preview:",
+  ["Notes"] = ":notes:",
+  ["Calendar"] = ":calendar:",
+  ["Mail"] = ":mail:",
+  ["Messages"] = ":messages:",
+  ["Photos"] = ":photos:",
+  ["Music"] = ":music:",
+  ["Activity Monitor"] = ":activity_monitor:",
+  ["Docker"] = ":docker:",
+  ["Notion"] = ":notion:",
+  ["Slack"] = ":slack:",
+  ["Zoom"] = ":zoom:",
+}
+
+return function(app_name)
+  return icons[app_name] or ":default:"
+end

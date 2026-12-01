@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 # Pasang seluruh rice dari nol (atau pasang ulang setelah macOS di-reset).
 # Jalankan:  ./install-all.sh
-set -uo pipefail
+set -euo pipefail
 
 RICE="$(cd "$(dirname "$0")" && pwd)"
 step() { printf '\n\033[1m== %s\033[0m\n' "$1"; }
 
 command -v brew >/dev/null 2>&1 || { echo "Homebrew belum ada. Pasang dulu: https://brew.sh"; exit 1; }
 
-step "1/7 paket (Brewfile)"
-brew bundle --file="$RICE/Brewfile" || echo "  (sebagian paket gagal — lanjut)"
+step "1/7 paket (termasuk Lua)"
+brew bundle --file="$RICE/Brewfile"
 
 step "2/7 AeroSpace"
 mkdir -p "$HOME/.config/aerospace"
@@ -17,7 +17,7 @@ cp "$RICE/aerospace.toml" "$HOME/.config/aerospace/aerospace.toml"
 cp "$RICE/aerospace/layout.sh" "$HOME/.config/aerospace/layout.sh"
 chmod +x "$HOME/.config/aerospace/layout.sh"
 
-step "3/7 SketchyBar"
+step "3/7 SketchyBar + build SbarLua"
 ( cd "$RICE/sketchybar" && ./install.sh )
 
 step "4/7 Ghostty"
@@ -40,10 +40,13 @@ defaults write NSGlobalDomain _HIHideMenuBar -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 defaults write NSGlobalDomain InitialKeyRepeat -int 15
 defaults write NSGlobalDomain NSAutomaticWindowAnimationsEnabled -bool false
-defaults write com.apple.universalaccess reduceTransparency -bool true
+if ! defaults write com.apple.universalaccess reduceTransparency -bool true; then
+  echo "Peringatan: macOS menolak setelan Reduce Transparency." >&2
+  echo "  Atur manual di System Settings > Accessibility > Display." >&2
+fi
 
 step "7/7 menyalakan layanan"
-brew services restart sketchybar >/dev/null 2>&1 || true
+brew services restart sketchybar
 killall Dock 2>/dev/null || true
 killall ControlCenter 2>/dev/null || true
 open -a AeroSpace 2>/dev/null || true

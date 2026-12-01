@@ -9,10 +9,19 @@ PALETTE="$HOME/.config/sketchybar/palette.sh"
 
 source "$HOME/.config/sketchybar/helpers/app_icons.sh"
 
-FOCUSED=$(aerospace list-workspaces --focused 2>/dev/null)
+FOCUSED="${FOCUSED_WORKSPACE:-}"
+if [ -z "$FOCUSED" ]; then
+  FOCUSED=$(aerospace list-workspaces --focused) || {
+    echo "Tidak bisa membaca workspace fokus dari AeroSpace." >&2
+    exit 1
+  }
+fi
 [ -z "$FOCUSED" ] && exit 0
 
-DATA=$(aerospace list-windows --monitor all --format '%{workspace}|%{app-name}' 2>/dev/null)
+DATA=$(aerospace list-windows --monitor all --format '%{workspace}|%{app-name}') || {
+  echo "Tidak bisa membaca daftar jendela AeroSpace." >&2
+  exit 1
+}
 
 declare -a I C
 for sid in 1 2 3 4 5 6 7 8 9; do C[$sid]=0; I[$sid]=""; done

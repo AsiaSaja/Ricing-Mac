@@ -23,6 +23,11 @@ for d in sketchybar aerospace ghostty; do
     echo "  ~/.config/$d -> backup"
   fi
 done
+if [ -e "$HOME/.local/share/sketchybar_lua" ]; then
+  mkdir -p "$BAK/.local/share"
+  mv "$HOME/.local/share/sketchybar_lua" "$BAK/.local/share/sketchybar_lua"
+  echo "  ~/.local/share/sketchybar_lua -> backup"
+fi
 
 step "3/6 mengembalikan Dock & menu bar"
 defaults write com.apple.dock autohide -bool false
@@ -57,7 +62,7 @@ Config rice disimpan di: $BAK
 Untuk memasang lagi:  ./install-all.sh (dari folder kit)
 
 Yang TIDAK dihapus (aman, tidak mengganggu):
-  - paket Homebrew (aerospace, sketchybar, borders, ghostty, dll)
+  - paket Homebrew (aerospace, sketchybar, lua, borders, ghostty, dll)
   - font Nerd Font
   - file kit ini
 EOF

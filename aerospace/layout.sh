@@ -5,12 +5,27 @@
 #   lainnya   -> ratakan saja
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 
+DATA=$(aerospace list-windows --workspace focused --format '%{window-id}|%{window-layout}') || {
+  echo "Tidak bisa membaca jendela workspace aktif; layout tidak diubah." >&2
+  exit 1
+}
+
 IDS=()
-while IFS= read -r id; do
-  [ -n "$id" ] && IDS+=("$id")
-done < <(aerospace list-windows --workspace focused --format '%{window-id}' 2>/dev/null)
+while IFS='|' read -r id layout; do
+  [ -n "$id" ] || continue
+  if [ "$layout" = "floating" ]; then
+    echo "Workspace berisi jendela floating; susunan otomatis dilewati." >&2
+    exit 0
+  fi
+  IDS+=("$id")
+done <<< "$DATA"
 
 N=${#IDS[@]}
+
+if [ "$N" -lt 2 ]; then
+  echo "Susunan otomatis perlu minimal dua jendela; layout tidak diubah." >&2
+  exit 0
+fi
 
 # mulai dari susunan bersih
 aerospace flatten-workspace-tree 2>/dev/null

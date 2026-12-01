@@ -23,9 +23,10 @@ Kalau baru hafal empat ini, kamu sudah bisa kerja seharian tanpa trackpad.
 | Tombol | Arti |
 |---|---|
 | `⌥` + `1..9` | pindah ke workspace |
-| `⌥` + `⇧` + `1..3` | bawa jendela yang fokus ke workspace itu |
+| `⌥` + `⇧` + `1..9` | bawa jendela yang fokus ke workspace itu |
 
 Saran pola: **1** = kerja (editor + terminal), **2** = browser, **3** = PDF/skripsi.
+Firefox otomatis ke workspace 2; Ghostty dan VS Code ke 1; Preview ke 3.
 
 ---
 
@@ -50,8 +51,19 @@ Saran pola: **1** = kerja (editor + terminal), **2** = browser, **3** = PDF/skri
 | `⌥` + `⇧` + `t` | paksa bertumpuk (vertikal) |
 | `⌥` + `b` | ratakan ukuran jendela |
 | `⌥` + `⇧` + `b` | **flatten** — kembalikan ke satu baris (tombol reset) |
+| `⌥` + `Space` | masuk mode layout |
+| `⌥⇧f` atau `⌥Space`, lalu `f` | toggle floating ↔ tiling untuk jendela fokus |
+| `⌥Space`, lalu `t` / `a` | tiles / accordion |
+| `⌥Space`, lalu `h` / `j` / `k` / `l` | `join-with` kiri / bawah / atas / kanan |
+| `⌥Space`, lalu `b` | ratakan ukuran |
+| `⌥Space`, lalu `g` | susun otomatis 1+2 atau 2+2 |
+| `Esc` | keluar dari mode layout atau resize |
 
-Layout itu **per workspace** — workspace 1 boleh tiling, workspace 2 accordion.
+Layout tiling/accordion bisa diubah per workspace.
+Workspace 3 dimulai sebagai `v_accordion`; workspace lain memakai `tiles`.
+`floating` adalah mode per jendela, bukan layout default workspace. AeroSpace
+otomatis membuat banyak dialog floating; Finder, System Settings, Calculator,
+dan Activity Monitor juga diatur floating.
 
 ---
 
@@ -118,6 +130,9 @@ Urutan kanan: `vol · ♪ media · ↓↑ speed · IP · BT · batt · jam`
 | volume | buka panel Sound |
 | baterai | buka panel Battery |
 
+Popup media menampilkan judul, artis, serta tombol sebelumnya, putar/jeda, dan
+berikutnya dalam satu baris berlebar tetap.
+
 Catatan: **nama Wi-Fi (SSID) tidak bisa ditampilkan.** macOS 26 meredact-nya
 untuk proses non-GUI (`ipconfig`, `networksetup`, `system_profiler` semuanya
 mengembalikan `<redacted>`), jadi yang ditampilkan adalah IP.
@@ -165,6 +180,7 @@ Lainnya:
 | `⌥` + `⇧` + `r` | muat ulang config AeroSpace |
 | `⌥` + `⇥` | workspace bolak-balik |
 | `⌥` + `⇧` + `b` | reset susunan (flatten) |
+| `⌥` + `g` | susun otomatis; dilewati jika workspace berisi jendela floating |
 
 ---
 
@@ -177,6 +193,7 @@ Lainnya:
 | Resize terasa terbalik | Container-nya vertikal; `h`/`l` mengubah sumbu container, bukan layar. |
 | Menyeret tepi jendela | Tidak didukung. Pakai `⌥` + `r`. |
 | `⌥` + `f` / `⌥` + `b` tidak jalan di shell | Dipakai AeroSpace. Di shell itu lompat-kata; mau dipindah, bilang. |
+| Aplikasi tidak pindah workspace otomatis | Cocokkan bundle ID dengan `aerospace list-apps`, lalu sesuaikan rule di `aerospace.toml`. |
 | Nama Wi-Fi jadi `<redacted>` | Diredact macOS 26, bukan salah config. |
 | Baterai hilang walau sedang dipakai | Sudah diperbaiki — sekarang selalu tampil. |
 

@@ -8,8 +8,10 @@
 tap "FelixKratz/formulae"          # SketchyBar + JankyBorders
 tap "nikitabobko/tap"              # AeroSpace (resmi, sesuai docs)
 brew "sketchybar"
+brew "lua"                          # Lua 5.5 interpreter untuk sketchybarrc
 brew "borders"                     # JankyBorders; kalau tidak ketemu: brew search borders
 cask "nikitabobko/tap/aerospace"   # tiling i3-like, TANPA mematikan SIP
+# SbarLua dibangun dari source oleh sketchybar/install.sh (make install).
 
 # --- terminal & prompt -----------------------------------------
 cask "ghostty"                     # native, cepat, config di ~/.config/ghostty/config

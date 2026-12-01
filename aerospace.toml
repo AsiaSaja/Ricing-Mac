@@ -6,11 +6,13 @@
 # Kalau `borders` belum terpasang, baris ini gagal diam-diam — tidak berbahaya.
 after-startup-command = [
   'exec-and-forget borders active_color=0xff1e66f5 inactive_color=0xff9ca0b0 width=5.0',
+  'layout --workspace 3 --root v_accordion',
 ]
 
 # Perbarui indikator workspace seketika saat pindah workspace
 exec-on-workspace-change = [
-  '/bin/bash', '-c', '$HOME/.config/sketchybar/plugins/space.sh',
+  '/bin/bash', '-c',
+  'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE',
 ]
 
 # versi skema config (2 = terbaru saat kit ini dibuat)
@@ -19,7 +21,18 @@ config-version = 2
 # workspace tetap hidup walau kosong, biar alt+1..9 konsisten
 persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
+# Floating is a per-window layout in AeroSpace, not a workspace/root default.
+# macOS dialogs are floated by AeroSpace's built-in dialog heuristics.
+# Check local bundle IDs with `aerospace list-apps` if an app rule does not match.
+on-window-detected = [
+  {
+    if = 'test %{app-bundle-id} = com.apple.finder || test %{app-bundle-id} = com.apple.systempreferences || test %{app-bundle-id} = com.apple.calculator || test %{app-bundle-id} = com.apple.ActivityMonitor',
+    run = 'layout floating',
+  },
+]
+
 # ------------------------------------------------------------ behavior
+# Workspace 3 starts as a vertical accordion for documents; all others inherit tiles.
 default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
@@ -70,6 +83,12 @@ outer.right      = 10
     alt-shift-1 = 'move-node-to-workspace 1'
     alt-shift-2 = 'move-node-to-workspace 2'
     alt-shift-3 = 'move-node-to-workspace 3'
+    alt-shift-4 = 'move-node-to-workspace 4'
+    alt-shift-5 = 'move-node-to-workspace 5'
+    alt-shift-6 = 'move-node-to-workspace 6'
+    alt-shift-7 = 'move-node-to-workspace 7'
+    alt-shift-8 = 'move-node-to-workspace 8'
+    alt-shift-9 = 'move-node-to-workspace 9'
 
     # layout
     alt-slash       = 'layout tiles horizontal vertical'
@@ -95,6 +114,7 @@ outer.right      = 10
 
     # resize (pakai mode terpisah, aktif dengan alt-r)
     alt-r           = 'mode resize'
+    alt-space       = 'mode layout'
 
     # reload & restart
     alt-shift-r     = 'reload-config'
@@ -105,6 +125,19 @@ outer.right      = 10
     k = 'resize height -50'
     j = 'resize height +50'
     enter = 'mode main'
+    esc = 'mode main'
+
+[mode.layout.binding]
+    # Mode layout: esc kembali ke mode utama.
+    t = 'layout tiles horizontal vertical'
+    a = 'layout accordion horizontal vertical'
+    f = 'layout floating tiling'
+    h = 'join-with left'
+    j = 'join-with down'
+    k = 'join-with up'
+    l = 'join-with right'
+    b = 'balance-sizes'
+    g = 'exec-and-forget $HOME/.config/aerospace/layout.sh'
     esc = 'mode main'
 
 # ------------------------------------------------------------ workspace

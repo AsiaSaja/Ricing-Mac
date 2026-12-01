@@ -4,36 +4,53 @@ export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
 CACHE="/tmp/rice_media_last"
 
 if ! command -v nowplaying-cli >/dev/null 2>&1; then
-  sketchybar --set media drawing=off; exit 0
+  echo "media.sh memerlukan nowplaying-cli." >&2
+  exit 1
 fi
 
-TITLE=$(nowplaying-cli get title 2>/dev/null | head -1)
-ARTIST=$(nowplaying-cli get artist 2>/dev/null | head -1)
-RATE=$(nowplaying-cli get playbackRate 2>/dev/null | head -1)
+MEDIA_INFO=$(nowplaying-cli get title artist playbackRate 2>/dev/null) || {
+  echo "nowplaying-cli gagal membaca informasi media." >&2
+  exit 1
+}
+
+{
+  IFS= read -r TITLE || :
+  IFS= read -r ARTIST || :
+  IFS= read -r RATE || :
+} <<< "$MEDIA_INFO"
+
+LAST=""
+if [ -r "$CACHE" ]; then IFS= read -r LAST < "$CACHE"; fi
 
 if [ -z "$TITLE" ] || [ "$TITLE" = "null" ]; then
-  sketchybar --set media drawing=off popup.drawing=off; exit 0
+  if [ "$LAST" != "__no_media__" ]; then
+    printf '%s\n' "__no_media__" > "$CACHE"
+    sketchybar --set media drawing=off popup.drawing=off
+  fi
+  exit 0
 fi
 
-L="$TITLE"   # hanya judul; artis tidak ditampilkan
-[ ${#L} -gt 34 ] && L="$(printf '%s' "$L" | cut -c1-24)…"
+if [ -z "$ARTIST" ] || [ "$ARTIST" = "null" ]; then
+  ARTIST="—"
+fi
 
-# ikon play/pause sesuai status
-# bash 3.2 tidak mengenal \u di printf -> pakai byte UTF-8 langsung
-# U+F04B (play) = EF 81 8B | U+F04C (pause) = EF 81 8C
-if [ "$RATE" = "0" ]; then
+STATE="$TITLE|$ARTIST|$RATE"
+if [ "$STATE" = "$LAST" ]; then exit 0; fi
+
+TITLE_LABEL="$TITLE"
+ARTIST_LABEL="$ARTIST"
+[ "${#TITLE_LABEL}" -gt 38 ] && TITLE_LABEL="$(printf '%s' "$TITLE_LABEL" | cut -c1-35)…"
+[ "${#ARTIST_LABEL}" -gt 22 ] && ARTIST_LABEL="$(printf '%s' "$ARTIST_LABEL" | cut -c1-19)…"
+
+# Bash 3.2 needs UTF-8 bytes for these Nerd Font glyphs.
+if [ "$RATE" = "0" ] || [ "$RATE" = "0.0" ] || [ "$RATE" = "0.000000" ]; then
   ICON=$(printf '\357\201\213'); LBL="Putar"
 else
   ICON=$(printf '\357\201\214'); LBL="Jeda"
 fi
 
-# pastikan item tampil, terlepas dari cache
-sketchybar --set media drawing=on label.drawing=off
-sketchybar --set media.title label="$L"
-
-LAST=$(cat "$CACHE" 2>/dev/null)
-if [ "$L|$ICON" != "$LAST" ]; then
-  printf '%s' "$L|$ICON" > "$CACHE"
-  sketchybar --set media.title label="$L"
-  sketchybar --set media.play icon="$ICON" label="$LBL"
-fi
+printf '%s\n' "$STATE" > "$CACHE"
+sketchybar --set media drawing=on label.drawing=off \
+  --set media.title label="$TITLE_LABEL" \
+  --set media.artist label="$ARTIST_LABEL" \
+  --set media.play icon="$ICON" label="$LBL"
