@@ -159,6 +159,9 @@ Config dipindah ke `~/.rice-backup-<tanggal>`, tidak dihapus.
 - `uninstall-rice.sh` memindahkan modul SbarLua ke folder backup. Paket Homebrew
   Lua tetap terpasang sesuai kebijakan uninstall yang tidak mencopot paket.
 - README menjelaskan struktur, prasyarat build, serta cara rollback ke Bash.
+- Popup media membatasi lebar judul dan artis, merapatkan jarak kolom, dan
+  memakai latar lebih solid; tombol kontrol dibuat seragam, sementara play/jeda
+  dibedakan melalui warna ikon tanpa latar khusus.
 - Penerapan tetap manual dari sisi pengguna: jalankan `./install-all.sh` hanya
   setelah meninjau efek `brew bundle`, `defaults`, dan layanan yang dijalankan.
 - Rujukan pemasangan resmi: [SbarLua](https://github.com/FelixKratz/SbarLua#lua-module)
